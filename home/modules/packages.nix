@@ -3,7 +3,6 @@
     ungoogled-chromium
     claude-code
     telegram-desktop
-    kitty
     wofi
     anyrun
     amnezia-vpn
