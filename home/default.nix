@@ -4,6 +4,7 @@
     ./modules/alacritty.nix
     ./modules/desktop.nix
     ./modules/packages.nix
+    ./modules/waybar
   ];
 
   home.username = "nurmalm";
