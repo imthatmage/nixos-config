@@ -3,6 +3,7 @@
     ./modules/hyprland
     ./modules/alacritty.nix
     ./modules/desktop.nix
+    ./modules/fzf.nix
     ./modules/packages.nix
     ./modules/waybar
   ];
