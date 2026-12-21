@@ -15,6 +15,7 @@ nixos-config/
 │   ├── networking.nix           # hostname (frame), NetworkManager
 │   ├── display.nix              # Hyprland + ly login manager + OZONE_WL
 │   ├── packages.nix             # system-wide packages + amnezia-vpn
+│   ├── audio.nix                # PipeWire for studio: rtkit, JACK, low latency
 │   └── system.nix               # timezone, users, nix settings, auto-GC
 └── home/                        # home-manager for user nurmalm
     ├── default.nix              # imports modules, sets stateVersion

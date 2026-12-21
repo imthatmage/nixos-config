@@ -7,6 +7,7 @@
     ../../modules/nixos/packages.nix
     ../../modules/nixos/system.nix
     ../../modules/nixos/fonts.nix
+    ../../modules/nixos/audio.nix
   ];
 
   system.stateVersion = "26.05";

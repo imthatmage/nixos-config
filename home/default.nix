@@ -4,6 +4,8 @@
     ./modules/alacritty.nix
     ./modules/desktop.nix
     ./modules/fzf.nix
+    ./modules/tmux.nix
+    ./modules/yazi.nix
     ./modules/packages.nix
     ./modules/waybar
   ];

@@ -38,7 +38,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal    = "alacritty"
 local menu_main = "anyrun"
-local fileManager = "dolphin"
+local fileManager = terminal .. " -e yazi"
 local menu        = "hyprlauncher"
 
 
@@ -231,7 +231,7 @@ hl.config({
         kb_layout  = "us,ru",
         kb_variant = "colemak_dh,",
         kb_model   = "",
-        kb_options = "",
+        kb_options = "ctrl:nocaps",
         kb_rules   = "",
 
         follow_mouse = 1,
