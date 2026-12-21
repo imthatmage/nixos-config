@@ -16,6 +16,8 @@ nixos-config/
 │   ├── display.nix              # Hyprland + ly login manager + OZONE_WL
 │   ├── packages.nix             # system-wide packages + amnezia-vpn
 │   ├── audio.nix                # PipeWire for studio: rtkit, JACK, low latency
+│   ├── fonts.nix                # JetBrainsMono Nerd Font
+│   ├── syncthing.nix            # file sync daemon, web UI on 127.0.0.1:8384
 │   └── system.nix               # timezone, users, nix settings, auto-GC
 └── home/                        # home-manager for user nurmalm
     ├── default.nix              # imports modules, sets stateVersion
@@ -86,3 +88,4 @@ Search available packages at <https://search.nixos.org/packages>.
 - **Hyprland uses Lua config** — `hyprland.lua` is placed via `xdg.configFile`. Hyprland prefers `.lua` over `.conf` when both exist. The home-manager `wayland.windowManager.hyprland` module is still enabled for its systemd session target.
 - **Terminals stay in system packages** — alacritty and kitty are in `modules/nixos/packages.nix` so they are always available, even if home-manager fails to activate.
 - **Auto-GC** — Nix store is garbage-collected weekly, removing store paths older than 14 days (`modules/nixos/system.nix`).
+- **Syncthing is a system service** — it's a background daemon like PipeWire, not tied to the graphical session, so it starts at boot. Devices and folders are paired imperatively via the web UI at `127.0.0.1:8384`; Nix only manages the service itself.

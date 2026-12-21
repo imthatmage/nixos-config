@@ -8,6 +8,7 @@
     ../../modules/nixos/system.nix
     ../../modules/nixos/fonts.nix
     ../../modules/nixos/audio.nix
+    ../../modules/nixos/syncthing.nix
   ];
 
   system.stateVersion = "26.05";
