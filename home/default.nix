@@ -2,6 +2,7 @@
   imports = [
     ./modules/hyprland
     ./modules/alacritty.nix
+    ./modules/ghostty
     ./modules/desktop.nix
     ./modules/fzf.nix
     ./modules/tmux.nix

@@ -8,6 +8,7 @@
     amneziawg-tools
     libnotify
     alacritty
+    ghostty
     kitty
   ];
 

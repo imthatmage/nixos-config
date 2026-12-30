@@ -24,10 +24,18 @@
           show-special = true;
           special-visible-only = true;
           all-outputs = false;
-          format = "{name}";
-          persistent-workspaces = {
-            "*" = 9;
-          };
+          # Hyprland owns persistence. Show local numbers for IDs 1..9, 11..19, etc.
+          format = "{icon}";
+          sort-by = "number";
+          format-icons = builtins.listToAttrs (builtins.genList (n:
+            let
+              output = builtins.div n 9;
+              number = n - output * 9 + 1;
+            in {
+              name = toString (output * 10 + number);
+              value = toString number;
+            }
+          ) 90) // { special = "S"; };
         };
 
         "hyprland/language" = {
@@ -40,7 +48,8 @@
 
         "custom/weather" = {
           format = " {} ";
-          exec = "curl -s 'wttr.in/Moscow?format=%c%t'";
+          exec = "curl -fsS --max-time 8 'https://wttr.in/Moscow?format=%c%t'";
+          escape = true;
           interval = 300;
           class = "weather";
         };

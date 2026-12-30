@@ -16,7 +16,7 @@ nixos-config/
 │   ├── display.nix              # Hyprland + ly login manager + OZONE_WL
 │   ├── packages.nix             # system-wide packages + amnezia-vpn
 │   ├── audio.nix                # PipeWire for studio: rtkit, JACK, low latency
-│   ├── fonts.nix                # JetBrainsMono Nerd Font
+│   ├── fonts.nix                # JetBrainsMono and Hack Nerd Fonts
 │   ├── syncthing.nix            # file sync daemon, web UI on 127.0.0.1:8384
 │   └── system.nix               # timezone, users, nix settings, auto-GC
 └── home/                        # home-manager for user nurmalm
@@ -26,9 +26,31 @@ nixos-config/
         │   ├── default.nix      # enables Hyprland + systemd session integration
         │   └── hyprland.lua     # Hyprland config (Lua API)
         ├── alacritty.nix        # alacritty keybindings via xdg.configFile
-        ├── desktop.nix          # dunst notification daemon, waybar, hyprpaper
+        ├── ghostty/             # terminal colors, keybindings and scrollback
+        ├── waybar/              # per-monitor workspace labels and panel style
+        ├── desktop.nix          # desktop services and wallpaper tools
         └── packages.nix         # user packages (browser, apps, tools)
 ```
+
+## Hyprland
+
+The external monitor gets focus when connected. The laptop display (`eDP-1`) sits to the right of `DP-5`. Both use scale 1.2. Adjust the output names in `home/modules/hyprland/hyprland.lua` if `hyprctl monitors` reports different connectors.
+
+Each screen has nine workspaces. Hyprland uses global IDs (1–9, 11–19, …) and Waybar shows 1–9 on each screen. When you unplug the external monitor, windows from both screens share the corresponding numbered workspace on the laptop.
+
+| Shortcut | Action |
+|---|---|
+| Super + 1–9 or mouse wheel | Switch workspace on the focused monitor |
+| Super + Shift + 1–9 | Move the window to a local workspace and follow it |
+| Super + Ctrl + ←/→ or Super + comma/period | Focus the previous or next monitor |
+| Super + Shift + ←/→ or Super + Shift + comma/period | Move the window to the adjacent monitor and follow it |
+| Super + left drag | Drag a window across monitors |
+| Super + Enter | Open Ghostty |
+| Super + E | Open Yazi in Ghostty |
+| Super + Space or Alt + Shift | Synchronize the keyboard layout across devices |
+| Super + L | Lock the session |
+
+Hypridle also locks the session before sleep and after ten minutes of inactivity. Ghostty keeps 10,000 lines of scrollback on version 1.4 and later. The pinned 1.3 release uses a 10 MB limit.
 
 ## Commands
 
@@ -62,15 +84,7 @@ nix fmt ~/nixos-config
 
 ## First-time activation (home-manager file conflicts)
 
-Home-manager refuses to overwrite files it doesn't own. Before the first successful rebuild, remove any pre-existing config files that this repo manages:
-
-```bash
-rm ~/.config/hypr/hyprland.lua
-rm ~/.config/alacritty/alacritty.toml
-sudo nixos-rebuild switch --flake ~/nixos-config#frame
-```
-
-After that, those files become symlinks into the Nix store and are fully managed.
+If Home Manager reports a conflict, move the listed unmanaged files to a backup directory before retrying the rebuild. Check existing Hyprland, Waybar, Ghostty and Alacritty files for local changes you want to keep. Home Manager links the managed files into the Nix store.
 
 ## Adding packages
 
@@ -85,7 +99,7 @@ Search available packages at <https://search.nixos.org/packages>.
 
 - **home-manager is embedded** — `nixos-rebuild switch` applies both system and user config; there is no separate `home-manager switch` command.
 - **`useGlobalPkgs = true`** — home-manager shares the system nixpkgs, so there is no version skew between system and user packages.
-- **Hyprland uses Lua config** — `hyprland.lua` is placed via `xdg.configFile`. Hyprland prefers `.lua` over `.conf` when both exist. The home-manager `wayland.windowManager.hyprland` module is still enabled for its systemd session target.
-- **Terminals stay in system packages** — alacritty and kitty are in `modules/nixos/packages.nix` so they are always available, even if home-manager fails to activate.
+- **Hyprland uses Lua** — Home Manager combines `home/modules/hyprland/hyprland.lua` with its systemd startup and shutdown hooks using `extraConfig`.
+- **Terminals stay in system packages** — Ghostty, Alacritty and Kitty are in `modules/nixos/packages.nix` so they are available even if Home Manager fails to activate.
 - **Auto-GC** — Nix store is garbage-collected weekly, removing store paths older than 14 days (`modules/nixos/system.nix`).
 - **Syncthing is a system service** — it's a background daemon like PipeWire, not tied to the graphical session, so it starts at boot. Devices and folders are paired imperatively via the web UI at `127.0.0.1:8384`; Nix only manages the service itself.
