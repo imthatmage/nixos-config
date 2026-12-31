@@ -330,6 +330,7 @@ end
 -- Wait until hotplug and workspace migration have settled. A fresh config
 -- removes rules for detached screens, including old DP connector names.
 local revision = 0
+local restoreWallpaper = false
 local function reconcile()
     revision = revision + 1
     local ticket = revision
@@ -337,6 +338,21 @@ local function reconcile()
         if ticket ~= revision then return end
         local current = connected()
         if #current == 0 then return end
+        if restoreWallpaper then
+            restoreWallpaper = false
+            -- Dock connectors can change names. Wait for awww to see the new
+            -- outputs, then use Waypaper's selection instead of per-port caches.
+            -- Run outside Lua so the workspace reload below cannot cancel it.
+            hl.exec_cmd([=[
+                for attempt in $(seq 1 30); do
+                    if awww query -j 2>/dev/null | jq -e --argjson monitors "$(hyprctl -j monitors)" \
+                        '([$monitors[].name] - [.[][] | .name]) == []' >/dev/null; then
+                        exec waypaper --restore --no-post-command
+                    fi
+                    sleep 0.1
+                done
+            ]=])
+        end
         if #outputs == 0 then
             install(current)
             reconcile()
@@ -367,7 +383,11 @@ local function reconcile()
     end, { type = "oneshot", timeout = 160 })
 end
 hl.on("hyprland.start", reconcile)
-hl.on("monitor.added", reconcile)
+hl.on("monitor.added", function()
+    -- Initial wallpaper setup is handled by session startup.
+    if #outputs > 0 then restoreWallpaper = true end
+    reconcile()
+end)
 hl.on("monitor.removed", reconcile)
 hl.on("config.reloaded", function()
     -- The standalone config checker emits this event without a timer loop.
