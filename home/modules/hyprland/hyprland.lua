@@ -91,6 +91,8 @@ hl.env("HYPRCURSOR_SIZE", "32")
 
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
+    -- Let X11 apps draw at native resolution on fractionally scaled displays.
+    xwayland = { force_zero_scaling = true },
     general = {
         gaps_in  = 5,
         gaps_out = 20,

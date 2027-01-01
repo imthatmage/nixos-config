@@ -36,6 +36,8 @@ nixos-config/
 
 The external monitor gets focus when connected. The laptop display (`eDP-1`) sits to the right of `DP-5`. Both use scale 1.2. Adjust the output names in `home/modules/hyprland/hyprland.lua` if `hyprctl monitors` reports different connectors.
 
+Hyprland renders all XWayland windows at native resolution (`force_zero_scaling`). Telegram uses XWayland under Hyprland to keep context menus clickable. Its Qt wrapper in `home/modules/packages.nix` defaults to 115 DPI for 120% scaling. If you change the monitor scale, adjust this value to 96 times the new scale, rounded to the nearest integer.
+
 Each screen has nine workspaces. Hyprland uses global IDs (1–9, 11–19, …) and Waybar shows 1–9 on each screen. When you unplug the external monitor, windows from both screens share the corresponding numbered workspace on the laptop.
 
 | Shortcut | Action |
